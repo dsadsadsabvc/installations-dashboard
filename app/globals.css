@@ -1,0 +1,301 @@
+@import "tailwindcss";
+@import "tw-animate-css";
+
+@custom-variant dark (&:is(.dark *));
+
+:root {
+  /* Updated to minimal, transparent color scheme */
+  --background: #fefefe;
+  --foreground: #1f2937;
+  --card: rgba(255, 255, 255, 0.8);
+  --card-foreground: #1f2937;
+  --popover: rgba(255, 255, 255, 0.95);
+  --popover-foreground: #1f2937;
+  --primary: #3b82f6;
+  --primary-foreground: #ffffff;
+  --secondary: #f1f5f9;
+  --secondary-foreground: #475569;
+  --muted: rgba(248, 250, 252, 0.8);
+  --muted-foreground: #64748b;
+  --accent: #0ea5e9;
+  --accent-foreground: #ffffff;
+  --destructive: #ef4444;
+  --destructive-foreground: #ffffff;
+  --border: rgba(226, 232, 240, 0.6);
+  --input: rgba(255, 255, 255, 0.9);
+  --ring: rgba(59, 130, 246, 0.3);
+  --chart-1: #3b82f6;
+  --chart-2: #0ea5e9;
+  --chart-3: #64748b;
+  --chart-4: #06b6d4;
+  --chart-5: #8b5cf6;
+  --radius: 0.75rem;
+  --sidebar: rgba(248, 250, 252, 0.9);
+  --sidebar-foreground: #1f2937;
+  --sidebar-primary: #3b82f6;
+  --sidebar-primary-foreground: #ffffff;
+  --sidebar-accent: rgba(241, 245, 249, 0.8);
+  --sidebar-accent-foreground: #475569;
+  --sidebar-border: rgba(226, 232, 240, 0.4);
+  --sidebar-ring: rgba(59, 130, 246, 0.3);
+}
+
+.dark {
+  /* Updated dark mode with transparency and minimal approach */
+  --background: #0f172a;
+  --foreground: #f1f5f9;
+  --card: rgba(30, 41, 59, 0.8);
+  --card-foreground: #f1f5f9;
+  --popover: rgba(30, 41, 59, 0.95);
+  --popover-foreground: #f1f5f9;
+  --primary: #60a5fa;
+  --primary-foreground: #0f172a;
+  --secondary: rgba(51, 65, 85, 0.8);
+  --secondary-foreground: #cbd5e1;
+  --muted: rgba(51, 65, 85, 0.6);
+  --muted-foreground: #94a3b8;
+  --accent: #38bdf8;
+  --accent-foreground: #0f172a;
+  --destructive: #f87171;
+  --destructive-foreground: #0f172a;
+  --border: rgba(71, 85, 105, 0.4);
+  --input: rgba(51, 65, 85, 0.8);
+  --ring: rgba(96, 165, 250, 0.3);
+  --chart-1: #60a5fa;
+  --chart-2: #38bdf8;
+  --chart-3: #94a3b8;
+  --chart-4: #22d3ee;
+  --chart-5: #a78bfa;
+  --sidebar: rgba(30, 41, 59, 0.9);
+  --sidebar-foreground: #f1f5f9;
+  --sidebar-primary: #60a5fa;
+  --sidebar-primary-foreground: #0f172a;
+  --sidebar-accent: rgba(51, 65, 85, 0.6);
+  --sidebar-accent-foreground: #cbd5e1;
+  --sidebar-border: rgba(71, 85, 105, 0.3);
+  --sidebar-ring: rgba(96, 165, 250, 0.3);
+}
+
+@theme inline {
+  --color-background: var(--background);
+  --color-foreground: var(--foreground);
+  --color-card: var(--card);
+  --color-card-foreground: var(--card-foreground);
+  --color-popover: var(--popover);
+  --color-popover-foreground: var(--popover-foreground);
+  --color-primary: var(--primary);
+  --color-primary-foreground: var(--primary-foreground);
+  --color-secondary: var(--secondary);
+  --color-secondary-foreground: var(--secondary-foreground);
+  --color-muted: var(--muted);
+  --color-muted-foreground: var(--muted-foreground);
+  --color-accent: var(--accent);
+  --color-accent-foreground: var(--accent-foreground);
+  --color-destructive: var(--destructive);
+  --color-destructive-foreground: var(--destructive-foreground);
+  --color-border: var(--border);
+  --color-input: var(--input);
+  --color-ring: var(--ring);
+  --color-chart-1: var(--chart-1);
+  --color-chart-2: var(--chart-2);
+  --color-chart-3: var(--chart-3);
+  --color-chart-4: var(--chart-4);
+  --color-chart-5: var(--chart-5);
+  --radius-sm: calc(var(--radius) - 4px);
+  --radius-md: calc(var(--radius) - 2px);
+  --radius-lg: var(--radius);
+  --radius-xl: calc(var(--radius) + 4px);
+  --color-sidebar: var(--sidebar);
+  --color-sidebar-foreground: var(--sidebar-foreground);
+  --color-sidebar-primary: var(--sidebar-primary);
+  --color-sidebar-primary-foreground: var(--sidebar-primary-foreground);
+  --color-sidebar-accent: var(--sidebar-accent);
+  --color-sidebar-accent-foreground: var(--sidebar-accent-foreground);
+  --color-sidebar-border: var(--sidebar-border);
+  --color-sidebar-ring: var(--sidebar-ring);
+  --font-sans: var(--font-geist);
+  --font-serif: var(--font-manrope);
+  --font-mono: ui-monospace, SFMono-Regular, "SF Mono", Monaco, Consolas, "Liberation Mono", "Courier New", monospace;
+}
+
+@layer base {
+  * {
+    @apply border-border outline-ring/50;
+  }
+  body {
+    @apply bg-background text-foreground;
+    /* Added backdrop blur for glass effect */
+    backdrop-filter: blur(20px);
+  }
+
+  /* Added glass morphism effects */
+  .glass {
+    backdrop-filter: blur(16px) saturate(180%);
+    background-color: rgba(255, 255, 255, 0.75);
+    border: 1px solid rgba(209, 213, 219, 0.3);
+  }
+
+  .dark .glass {
+    background-color: rgba(30, 41, 59, 0.75);
+    border: 1px solid rgba(71, 85, 105, 0.3);
+  }
+
+  /* Enhanced chart styling for better visual appearance */
+  /* Chart container improvements */
+  [data-slot="chart"] {
+    @apply rounded-lg overflow-hidden;
+    background: linear-gradient(135deg, rgba(255, 255, 255, 0.1) 0%, rgba(255, 255, 255, 0.05) 100%);
+    backdrop-filter: blur(10px);
+    border: 1px solid rgba(255, 255, 255, 0.1);
+    transition: all 0.3s ease;
+  }
+
+  .dark [data-slot="chart"] {
+    background: linear-gradient(135deg, rgba(30, 41, 59, 0.2) 0%, rgba(30, 41, 59, 0.1) 100%);
+    border: 1px solid rgba(71, 85, 105, 0.2);
+  }
+
+  [data-slot="chart"]:hover {
+    transform: translateY(-2px);
+    box-shadow: 0 8px 25px rgba(0, 0, 0, 0.1);
+  }
+
+  .dark [data-slot="chart"]:hover {
+    box-shadow: 0 8px 25px rgba(0, 0, 0, 0.3);
+  }
+
+  /* Chart grid and axis styling */
+  .recharts-cartesian-grid-horizontal line,
+  .recharts-cartesian-grid-vertical line {
+    stroke: hsl(var(--border));
+    stroke-opacity: 0.3;
+    stroke-dasharray: 2 4;
+  }
+
+  .recharts-cartesian-axis-tick-value {
+    fill: hsl(var(--muted-foreground));
+    font-size: 12px;
+    font-weight: 500;
+  }
+
+  /* Enhanced line chart styling */
+  .recharts-line {
+    filter: drop-shadow(0 2px 4px rgba(0, 0, 0, 0.1));
+    transition: all 0.3s ease;
+  }
+
+  .recharts-line:hover {
+    filter: drop-shadow(0 4px 8px rgba(0, 0, 0, 0.2));
+    stroke-width: 3px !important;
+  }
+
+  /* Enhanced area chart styling */
+  .recharts-area {
+    transition: all 0.3s ease;
+  }
+
+  .recharts-area:hover {
+    fill-opacity: 0.8 !important;
+  }
+
+  /* Enhanced bar chart styling */
+  .recharts-bar {
+    transition: all 0.3s ease;
+    filter: drop-shadow(0 2px 4px rgba(0, 0, 0, 0.1));
+  }
+
+  .recharts-bar:hover {
+    transform: scaleY(1.05);
+    filter: drop-shadow(0 4px 8px rgba(0, 0, 0, 0.2));
+  }
+
+  /* Tooltip enhancements */
+  .recharts-tooltip-wrapper {
+    filter: drop-shadow(0 8px 16px rgba(0, 0, 0, 0.15));
+  }
+
+  .recharts-default-tooltip {
+    background: rgba(255, 255, 255, 0.95) !important;
+    backdrop-filter: blur(12px) !important;
+    border: 1px solid rgba(226, 232, 240, 0.3) !important;
+    border-radius: 12px !important;
+    box-shadow: 0 8px 32px rgba(0, 0, 0, 0.1) !important;
+  }
+
+  .dark .recharts-default-tooltip {
+    background: rgba(30, 41, 59, 0.95) !important;
+    border: 1px solid rgba(71, 85, 105, 0.3) !important;
+    box-shadow: 0 8px 32px rgba(0, 0, 0, 0.3) !important;
+  }
+
+  /* Pie chart enhancements */
+  .recharts-pie-sector {
+    transition: all 0.3s ease;
+    filter: drop-shadow(0 2px 4px rgba(0, 0, 0, 0.1));
+  }
+
+  .recharts-pie-sector:hover {
+    transform: scale(1.05);
+    filter: drop-shadow(0 4px 8px rgba(0, 0, 0, 0.2));
+  }
+
+  /* Legend styling */
+  .recharts-legend-wrapper {
+    padding-top: 16px !important;
+  }
+
+  .recharts-legend-item-text {
+    color: hsl(var(--foreground)) !important;
+    font-weight: 500 !important;
+    font-size: 13px !important;
+  }
+
+  /* Active dot styling for line charts */
+  .recharts-dot {
+    transition: all 0.2s ease;
+  }
+
+  .recharts-active-dot {
+    filter: drop-shadow(0 2px 8px rgba(0, 0, 0, 0.2));
+    transform: scale(1.2);
+  }
+
+  /* Chart animation improvements */
+  .recharts-surface {
+    overflow: visible;
+  }
+
+  /* Custom chart color gradients */
+  .chart-gradient-1 {
+    background: linear-gradient(135deg, hsl(var(--chart-1)) 0%, hsl(var(--chart-2)) 100%);
+  }
+
+  .chart-gradient-2 {
+    background: linear-gradient(135deg, hsl(var(--chart-2)) 0%, hsl(var(--chart-3)) 100%);
+  }
+
+  .chart-gradient-3 {
+    background: linear-gradient(135deg, hsl(var(--chart-3)) 0%, hsl(var(--chart-4)) 100%);
+  }
+
+  /* Performance indicator styling */
+  .performance-indicator {
+    position: relative;
+    overflow: hidden;
+  }
+
+  .performance-indicator::before {
+    content: "";
+    position: absolute;
+    top: 0;
+    left: -100%;
+    width: 100%;
+    height: 100%;
+    background: linear-gradient(90deg, transparent, rgba(255, 255, 255, 0.2), transparent);
+    transition: left 0.5s ease;
+  }
+
+  .performance-indicator:hover::before {
+    left: 100%;
+  }
+}
